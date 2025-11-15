@@ -2,15 +2,16 @@
 
 # 优化的GRPO QLoRA训练脚本 - 解决显存不足问题
 # 针对32k长文本的配置
-CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node 2 grpo_training.py \
-    --model_name_or_path Qwen/Qwen2.5-1.5B-Instruct \
-    --train_file_dir data/grop \
+CUDA_VISIBLE_DEVICES=0,1,2,3 
+torchrun --nproc_per_node 1 grpo_training.py \
+    --model_name_or_path /gemini/code/models--Qwen--Qwen2.5-3B/snapshots/3aab1f1954e9cc14eb9509a215f9e5ca08227a9b \
+    --train_file_dir /gemini/code/MedicalGPT/data/grpo \
     --train_samples -1 \
     --max_steps -1 --num_train_epochs 1 \
     --save_steps 50 \
     --save_strategy steps \
     --save_total_limit 13 \
-    --output_dir outputs-grpo-qwen-v1 \
+    --output_dir /gemini/code/log \
     --torch_dtype bfloat16 \
     --bf16 True \
     --report_to tensorboard \
